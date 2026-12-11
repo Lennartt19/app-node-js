@@ -15,5 +15,7 @@ jobs:
         with:
           node-version: 26
           cache: 'npm'
+      - name: Instalar Dependencias
+        run: npm ci
       - name: Correr los tests
         run: npm test
