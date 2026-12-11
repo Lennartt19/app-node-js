@@ -1,6 +1,9 @@
 name: Build
 
-on: push
+on: 
+  push:
+    branches: [main]
+    tags: ["v*"]
 
 jobs:
   build:
@@ -27,3 +30,11 @@ jobs:
           tags: | 
             ghcr.io/lennartt19/nodeapp:${{ github.sha }}
             ghcr.io/lennartt19/nodeapp:lastest
+            
+      - name: Publicar tambien con la version semantica
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ghcr.io/dhurtado07/tallerdigital:${{ github.ref_name }}
