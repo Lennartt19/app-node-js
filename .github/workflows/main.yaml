@@ -1,11 +1,19 @@
-name: Workflow App Node
-
+name: CI
 on:
   push:
     branches: [main]
-  pull_request: 
+  pull_request:
     branches: [main]
-
 jobs:
-  build-and-push:
-    uses: ./.github/workflows/build-and-push.yaml
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v5
+      - name: Configurar Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: 'npm'
+      - name: Correr los tests
+        run: npm test
