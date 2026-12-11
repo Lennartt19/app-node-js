@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [ci-test]
+    branches: [ci-test] 
   pull_request:
     branches: [main]
     
