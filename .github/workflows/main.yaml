@@ -39,5 +39,22 @@ jobs:
       - name: Instalar Dependencias
         run: npm ci
 
-      - name: Correr linter
-        run: npm run lint
+      - name: Correr el linter
+        id: eslint
+        run: |
+          # Ejecuta ESLint sacando reporte en JSON (guardamos el exit code para no cortar antes de leer el JSON)
+          set +e
+          npx eslint . --format json --output-file eslint.json
+          EXIT_CODE=$?
+          set -e
+
+          # Extraemos totales sumando los contadores de cada archivo analizado
+          FILES=$(jq 'length' eslint.json)
+          ERRORS=$(jq '[.[].errorCount] | add // 0' eslint.json)
+          WARNINGS=$(jq '[.[].warningCount] | add // 0' eslint.json)
+
+          echo "resumen=${FILES} archivos, ${ERRORS} errores, ${WARNINGS} warnings" >> "$GITHUB_OUTPUT"
+
+          # Mostramos la salida legible en consola y devolvemos el código original para fallar el job si hubo errores
+          npx eslint .
+          exit $EXIT_CODE
