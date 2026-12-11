@@ -19,9 +19,11 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Construir y publicar la imagen
+      - name: Construir y publicar la imagen (Con dos tags)
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
-          tags: ghcr.io/lennartt19/nodeapp:lastest
+          tags: | 
+            ghcr.io/lennartt19/nodeapp:${{ github.sha }}
+            ghcr.io/lennartt19/nodeapp:lastest
